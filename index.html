@@ -232,7 +232,7 @@ let gz=1e9;function lay(z){z=Math.round(z/GS);if(z===gz)return;gz=z;for(let j=0,
 
 /* ---------- горы и облака ---------- */
 const LM=new THREE.LoadingManager(),TL=new THREE.TextureLoader(LM),tex=s=>{const t=TL.load(s);t.encoding=THREE.sRGBEncoding;return t},far=new THREE.Group();S.add(far);
-const mt=M(new THREE.PlaneGeometry(430,129),new THREE.MeshBasicMaterial({map:tex(IMG.m),transparent:true,fog:false,depthWrite:false}),far);mt.position.set(0,-12,-300);mt.renderOrder=-5;
+const mt=M(new THREE.PlaneGeometry(430,129),new THREE.MeshBasicMaterial({map:tex(IMG.m),transparent:true,fog:false,depthWrite:false}),far);mt.position.set(0,-12,-300);mt.renderOrder=-5;[-1,1].forEach(k=>{const m=mt.clone();m.material=mt.material.clone();m.material.side=2;m.scale.x=-1;m.position.x=k*429.5;far.add(m)});
 const ct=[tex(IMG.c1),tex(IMG.c2),tex(IMG.c3)],clouds=[[-95,62,-290,130,0],[90,78,-285,150,1],[10,104,-295,120,2],[-30,-34,-240,120,1],[95,-28,-235,130,0],[-125,-20,-230,120,2],[165,30,-280,110,2],[-190,95,-290,130,1]].map(([x,y,z,w,i])=>{const m=M(new THREE.PlaneGeometry(w,w*.556),new THREE.MeshBasicMaterial({map:ct[i],transparent:true,fog:false,depthWrite:false}),far);m.position.set(x,y,z);m.renderOrder=z>-250?-3:-6;m.x0=x;return m});
 
 /* ---------- райдер ---------- */
